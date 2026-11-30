@@ -2,8 +2,11 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Cricket Registration</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cricket Registration Admin Panel</title>
+
 <style>
+
 body{
 font-family:Arial,sans-serif;
 background:#f4f4f4;
@@ -11,17 +14,17 @@ padding:20px;
 }
 
 .container{
-max-width:600px;
+max-width:900px;
 margin:auto;
-background:white;
+background:#fff;
 padding:20px;
 border-radius:10px;
 box-shadow:0 0 10px rgba(0,0,0,0.2);
 }
 
-h1{
+h1,h2{
 text-align:center;
-color:#0b7a2a;
+color:green;
 }
 
 input,select{
@@ -33,29 +36,33 @@ border-radius:5px;
 }
 
 button{
-width:100%;
-padding:12px;
-background:#0b7a2a;
-color:white;
+padding:10px;
 border:none;
 border-radius:5px;
-font-size:16px;
 cursor:pointer;
+margin:5px;
 }
 
-button:hover{
-background:#095d20;
+.register{
+background:green;
+color:white;
+width:100%;
 }
 
-#playerId{
-font-weight:bold;
-color:red;
+.edit{
+background:orange;
+color:white;
+}
+
+.delete{
+background:red;
+color:white;
 }
 
 table{
 width:100%;
-margin-top:20px;
 border-collapse:collapse;
+margin-top:20px;
 }
 
 table,th,td{
@@ -63,10 +70,19 @@ border:1px solid #ccc;
 }
 
 th,td{
-padding:8px;
+padding:10px;
 text-align:center;
 }
+
+.stats{
+display:flex;
+justify-content:space-around;
+margin:20px 0;
+font-weight:bold;
+}
+
 </style>
+
 </head>
 <body>
 
@@ -74,13 +90,13 @@ text-align:center;
 
 <h1>🏏 Cricket Player Registration</h1>
 
-<p>Player ID: <span id="playerId"></span></p>
+<p><b>Player ID :</b> <span id="playerId"></span></p>
 
 <input type="text" id="name" placeholder="Player Name">
 
-<input type="tel" id="mobile" placeholder="Mobile Number">
+<input type="text" id="mobile" placeholder="Mobile Number">
 
-<input type="tel" id="whatsapp" placeholder="WhatsApp Number">
+<input type="text" id="whatsapp" placeholder="WhatsApp Number">
 
 <select id="category">
 <option>Batsman</option>
@@ -99,67 +115,200 @@ text-align:center;
 <option>XXL</option>
 </select>
 
-<input type="file" id="photo">
-
-<button onclick="registerPlayer()">Register Player</button>
+<button class="register" onclick="registerPlayer()">
+Register Player
+</button>
 
 <br><br>
 
-<input type="text" id="search" placeholder="Search Player" onkeyup="searchPlayer()">
+<input type="text"
+id="search"
+placeholder="Search Player"
+onkeyup="searchPlayer()">
+
+<div class="stats">
+<div>Total Players :
+<span id="totalPlayers">0</span></div>
+</div>
 
 <table id="playerTable">
+
 <thead>
 <tr>
-<th>Player ID</th>
+<th>ID</th>
 <th>Name</th>
 <th>Category</th>
 <th>Age</th>
+<th>Actions</th>
 </tr>
 </thead>
+
 <tbody></tbody>
+
 </table>
 
 </div>
 
 <script>
-<script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
 
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyANKL2jOq_KlkD3K668jCUC4KZmJMFxtkA",
-    authDomain: "cricket-player-registration.firebaseapp.com",
-    projectId: "cricket-player-registration",
-    storageBucket: "cricket-player-registration.firebasestorage.app",
-    messagingSenderId: "78203408198",
-    appId: "1:78203408198:web:6c8bc363d1c2e86a3d5f47",
-    measurementId: "G-EVBKDFVKX7"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-</script>
-let players=[];
+let players =
+JSON.parse(localStorage.getItem("players")) || [];
 
 function generatePlayerId(){
-return "PLY"+Math.floor(1000+Math.random()*9000);
+return "PLY" +
+Math.floor(1000+Math.random()*9000);
 }
 
+function newPlayerId(){
 document.getElementById("playerId").innerText=
 generatePlayerId();
+}
+
+newPlayerId();
 
 function registerPlayer(){
 
-let pid=document.getElementById("playerId").innerText;
+let pid =
+document.getElementById("playerId").innerText;
+
+let name =
+document.getElementById("name").value;
+
+let category =
+document.getElementById("category").value;
+
+let age =
+document.getElementById("age").value;
+
+if(name==""){
+alert("Enter Player Name");
+return;
+}
 
 let player={
 id:pid,
-name:document.getElementById("name").value,
-mobile:document.getElementById("mobile").value,
-whatsapp:document.getElementById(
+name:name,
+category:category,
+age:age
+};
+
+players.push(player);
+
+localStorage.setItem(
+"players",
+JSON.stringify(players)
+);
+
+loadPlayers();
+
+document.getElementById("name").value="";
+document.getElementById("mobile").value="";
+document.getElementById("whatsapp").value="";
+document.getElementById("age").value="";
+
+newPlayerId();
+
+alert("Player Registered Successfully");
+
+}
+
+function loadPlayers(){
+
+let tbody =
+document.querySelector("#playerTable tbody");
+
+tbody.innerHTML="";
+
+players.forEach((player,index)=>{
+
+tbody.innerHTML += `
+<tr>
+<td>${player.id}</td>
+<td>${player.name}</td>
+<td>${player.category}</td>
+<td>${player.age}</td>
+<td>
+<button class="edit"
+onclick="editPlayer(${index})">
+Edit
+</button>
+
+<button class="delete"
+onclick="deletePlayer(${index})">
+Delete
+</button>
+</td>
+</tr>
+`;
+
+});
+
+document.getElementById("totalPlayers").innerText =
+players.length;
+
+}
+
+function deletePlayer(index){
+
+if(confirm("Delete Player ?")){
+
+players.splice(index,1);
+
+localStorage.setItem(
+"players",
+JSON.stringify(players)
+);
+
+loadPlayers();
+
+}
+
+}
+
+function editPlayer(index){
+
+let newName=
+prompt("Edit Player Name",
+players[index].name);
+
+if(newName){
+
+players[index].name=newName;
+
+localStorage.setItem(
+"players",
+JSON.stringify(players)
+);
+
+loadPlayers();
+
+}
+
+}
+
+function searchPlayer(){
+
+let value =
+document.getElementById("search")
+.value.toLowerCase();
+
+let rows =
+document.querySelectorAll("tbody tr");
+
+rows.forEach(row=>{
+
+row.style.display =
+row.innerText.toLowerCase().includes(value)
+? ""
+: "none";
+
+});
+
+}
+
+loadPlayers();
+
+</script>
+
+</body>
+</html>
