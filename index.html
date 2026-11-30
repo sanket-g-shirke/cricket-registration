@@ -1,15 +1,143 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Cricket Website</title>
+<meta charset="UTF-8">
+<title>Cricket Registration</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f4f4f4;
+padding:20px;
+}
+
+.container{
+max-width:600px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h1{
+text-align:center;
+color:#0b7a2a;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#0b7a2a;
+color:white;
+border:none;
+border-radius:5px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#095d20;
+}
+
+#playerId{
+font-weight:bold;
+color:red;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+table,th,td{
+border:1px solid #ccc;
+}
+
+th,td{
+padding:8px;
+text-align:center;
+}
+</style>
 </head>
 <body>
 
-<h1>🏏 Cricket Tournament</h1>
+<div class="container">
 
-<h2>Welcome Sanket</h2>
+<h1>🏏 Cricket Player Registration</h1>
 
-<p>Player Registration Started Successfully</p>
+<p>Player ID: <span id="playerId"></span></p>
 
-</body>
-</html>
+<input type="text" id="name" placeholder="Player Name">
+
+<input type="tel" id="mobile" placeholder="Mobile Number">
+
+<input type="tel" id="whatsapp" placeholder="WhatsApp Number">
+
+<select id="category">
+<option>Batsman</option>
+<option>Bowler</option>
+<option>All Rounder</option>
+<option>Wicket Keeper</option>
+</select>
+
+<input type="number" id="age" placeholder="Age">
+
+<select id="jersey">
+<option>S</option>
+<option>M</option>
+<option>L</option>
+<option>XL</option>
+<option>XXL</option>
+</select>
+
+<input type="file" id="photo">
+
+<button onclick="registerPlayer()">Register Player</button>
+
+<br><br>
+
+<input type="text" id="search" placeholder="Search Player" onkeyup="searchPlayer()">
+
+<table id="playerTable">
+<thead>
+<tr>
+<th>Player ID</th>
+<th>Name</th>
+<th>Category</th>
+<th>Age</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+
+</div>
+
+<script>
+
+let players=[];
+
+function generatePlayerId(){
+return "PLY"+Math.floor(1000+Math.random()*9000);
+}
+
+document.getElementById("playerId").innerText=
+generatePlayerId();
+
+function registerPlayer(){
+
+let pid=document.getElementById("playerId").innerText;
+
+let player={
+id:pid,
+name:document.getElementById("name").value,
+mobile:document.getElementById("mobile").value,
+whatsapp:document.getElementById(
