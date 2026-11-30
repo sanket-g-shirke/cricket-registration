@@ -2,24 +2,23 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cricket Registration Admin Panel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cricket Tournament Portal</title>
 
 <style>
-
 body{
-font-family:Arial,sans-serif;
-background:#f4f4f4;
+font-family:Arial;
+background:#f2f2f2;
+margin:0;
 padding:20px;
 }
 
 .container{
-max-width:900px;
+max-width:1000px;
 margin:auto;
 background:#fff;
 padding:20px;
 border-radius:10px;
-box-shadow:0 0 10px rgba(0,0,0,0.2);
 }
 
 h1,h2{
@@ -30,33 +29,31 @@ color:green;
 input,select{
 width:100%;
 padding:10px;
-margin:8px 0;
-border:1px solid #ccc;
-border-radius:5px;
+margin:6px 0;
 }
 
 button{
 padding:10px;
-border:none;
-border-radius:5px;
+margin:4px;
 cursor:pointer;
-margin:5px;
 }
 
 .register{
 background:green;
-color:white;
-width:100%;
-}
-
-.edit{
-background:orange;
-color:white;
+color:#fff;
+border:none;
 }
 
 .delete{
 background:red;
 color:white;
+border:none;
+}
+
+.edit{
+background:orange;
+color:white;
+border:none;
 }
 
 table{
@@ -66,7 +63,7 @@ margin-top:20px;
 }
 
 table,th,td{
-border:1px solid #ccc;
+border:1px solid #ddd;
 }
 
 th,td{
@@ -74,29 +71,66 @@ padding:10px;
 text-align:center;
 }
 
-.stats{
-display:flex;
-justify-content:space-around;
-margin:20px 0;
-font-weight:bold;
+.logo{
+display:block;
+margin:auto;
+width:100px;
+height:100px;
+object-fit:cover;
 }
 
+.stats{
+font-size:18px;
+font-weight:bold;
+text-align:center;
+padding:10px;
+}
 </style>
-
 </head>
+
 <body>
+
+<div id="loginPage" class="container">
+
+<h2>🔐 Admin Login</h2>
+
+<input type="text" id="user" placeholder="Username">
+
+<input type="password" id="pass" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+</div>
+
+<div id="mainPage" style="display:none">
 
 <div class="container">
 
-<h1>🏏 Cricket Player Registration</h1>
+<h1>🏏 Cricket Tournament Portal</h1>
 
-<p><b>Player ID :</b> <span id="playerId"></span></p>
+<input type="file" id="logoUpload">
+<br><br>
 
-<input type="text" id="name" placeholder="Player Name">
+<img id="logoPreview"
+class="logo"
+src=""
+alt="Team Logo">
 
-<input type="text" id="mobile" placeholder="Mobile Number">
+<div class="stats">
+Total Players :
+<span id="playerCount">0</span>
+</div>
 
-<input type="text" id="whatsapp" placeholder="WhatsApp Number">
+<p>
+Player ID :
+<span id="playerId"></span>
+</p>
+
+<input id="name" placeholder="Player Name">
+
+<input id="mobile" placeholder="Mobile Number">
+
+<input id="whatsapp" placeholder="WhatsApp Number">
 
 <select id="category">
 <option>Batsman</option>
@@ -105,7 +139,7 @@ font-weight:bold;
 <option>Wicket Keeper</option>
 </select>
 
-<input type="number" id="age" placeholder="Age">
+<input id="age" type="number" placeholder="Age">
 
 <select id="jersey">
 <option>S</option>
@@ -115,23 +149,21 @@ font-weight:bold;
 <option>XXL</option>
 </select>
 
-<button class="register" onclick="registerPlayer()">
+<button class="register"
+onclick="registerPlayer()">
 Register Player
 </button>
 
-<br><br>
-
-<input type="text"
+<input
 id="search"
 placeholder="Search Player"
 onkeyup="searchPlayer()">
 
-<div class="stats">
-<div>Total Players :
-<span id="totalPlayers">0</span></div>
-</div>
+<button onclick="exportCSV()">
+Export CSV
+</button>
 
-<table id="playerTable">
+<table>
 
 <thead>
 <tr>
@@ -139,57 +171,65 @@ onkeyup="searchPlayer()">
 <th>Name</th>
 <th>Category</th>
 <th>Age</th>
-<th>Actions</th>
+<th>Action</th>
 </tr>
 </thead>
 
-<tbody></tbody>
+<tbody id="tbody"></tbody>
 
 </table>
 
 </div>
 
+</div>
+
 <script>
 
-let players =
-JSON.parse(localStorage.getItem("players")) || [];
+let players=
+JSON.parse(localStorage.getItem("players"))||[];
 
-function generatePlayerId(){
-return "PLY" +
-Math.floor(1000+Math.random()*9000);
+function login(){
+
+let u=document.getElementById("user").value;
+let p=document.getElementById("pass").value;
+
+if(u==="admin" && p==="12345"){
+
+document.getElementById("loginPage").style.display="none";
+
+document.getElementById("mainPage").style.display="block";
+
+}
+else{
+
+alert("Invalid Login");
+
 }
 
-function newPlayerId(){
+}
+
+function generateId(){
+
+return "PLY"+
+Math.floor(Math.random()*9000+1000);
+
+}
+
 document.getElementById("playerId").innerText=
-generatePlayerId();
-}
-
-newPlayerId();
+generateId();
 
 function registerPlayer(){
 
-let pid =
-document.getElementById("playerId").innerText;
-
-let name =
-document.getElementById("name").value;
-
-let category =
-document.getElementById("category").value;
-
-let age =
-document.getElementById("age").value;
-
-if(name==""){
-alert("Enter Player Name");
-return;
-}
-
 let player={
-id:pid,
-name:name,
-category:category,
-age:age
+
+id:document.getElementById("playerId").innerText,
+
+name:document.getElementById("name").value,
+
+category:document.getElementById("category").value,
+
+age:document.getElementById("age").value
+
 };
 
 players.push(player);
@@ -201,40 +241,36 @@ JSON.stringify(players)
 
 loadPlayers();
 
-document.getElementById("name").value="";
-document.getElementById("mobile").value="";
-document.getElementById("whatsapp").value="";
-document.getElementById("age").value="";
+document.getElementById("playerId").innerText=
+generateId();
 
-newPlayerId();
-
-alert("Player Registered Successfully");
+alert("Player Registered");
 
 }
 
 function loadPlayers(){
 
-let tbody =
-document.querySelector("#playerTable tbody");
+let tbody=
+document.getElementById("tbody");
 
 tbody.innerHTML="";
 
-players.forEach((player,index)=>{
+players.forEach((p,i)=>{
 
-tbody.innerHTML += `
+tbody.innerHTML+=`
 <tr>
-<td>${player.id}</td>
-<td>${player.name}</td>
-<td>${player.category}</td>
-<td>${player.age}</td>
+<td>${p.id}</td>
+<td>${p.name}</td>
+<td>${p.category}</td>
+<td>${p.age}</td>
 <td>
-<button class="edit"
-onclick="editPlayer(${index})">
+<button class='edit'
+onclick='editPlayer(${i})'>
 Edit
 </button>
 
-<button class="delete"
-onclick="deletePlayer(${index})">
+<button class='delete'
+onclick='deletePlayer(${i})'>
 Delete
 </button>
 </td>
@@ -243,16 +279,15 @@ Delete
 
 });
 
-document.getElementById("totalPlayers").innerText =
+document.getElementById("playerCount")
+.innerText=
 players.length;
 
 }
 
-function deletePlayer(index){
+function deletePlayer(i){
 
-if(confirm("Delete Player ?")){
-
-players.splice(index,1);
+players.splice(i,1);
 
 localStorage.setItem(
 "players",
@@ -263,17 +298,15 @@ loadPlayers();
 
 }
 
-}
+function editPlayer(i){
 
-function editPlayer(index){
+let name=
+prompt("Edit Name",
+players[i].name);
 
-let newName=
-prompt("Edit Player Name",
-players[index].name);
+if(name){
 
-if(newName){
-
-players[index].name=newName;
+players[i].name=name;
 
 localStorage.setItem(
 "players",
@@ -288,23 +321,76 @@ loadPlayers();
 
 function searchPlayer(){
 
-let value =
+let v=
 document.getElementById("search")
 .value.toLowerCase();
 
-let rows =
+let rows=
 document.querySelectorAll("tbody tr");
 
-rows.forEach(row=>{
+rows.forEach(r=>{
 
-row.style.display =
-row.innerText.toLowerCase().includes(value)
-? ""
-: "none";
+r.style.display=
+r.innerText.toLowerCase()
+.includes(v)
+?"":"none";
 
 });
 
 }
+
+function exportCSV(){
+
+let csv=
+"ID,Name,Category,Age\n";
+
+players.forEach(p=>{
+
+csv+=
+`${p.id},
+${p.name},
+${p.category},
+${p.age}\n`;
+
+});
+
+let blob=
+new Blob([csv],
+{type:'text/csv'});
+
+let a=
+document.createElement("a");
+
+a.href=
+URL.createObjectURL(blob);
+
+a.download=
+"players.csv";
+
+a.click();
+
+}
+
+document
+.getElementById("logoUpload")
+.addEventListener("change",function(e){
+
+let reader=
+new FileReader();
+
+reader.onload=function(){
+
+document
+.getElementById("logoPreview")
+.src=reader.result;
+
+};
+
+reader.readAsDataURL(
+e.target.files[0]
+);
+
+});
 
 loadPlayers();
 
