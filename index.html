@@ -2,63 +2,71 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Cricket Registration</title>
+<title>PPL Season 7 Registration</title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <style>
 
 body{
-    background:url('https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1600&q=80');
-    background-size:cover;
-    background-position:center;
-    background-repeat:no-repeat;
-    min-height:100vh;
+background:url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+font-family:Arial,sans-serif;
 }
 
 .overlay{
-    background:rgba(0,0,0,0.65);
-    min-height:100vh;
-    padding:40px 15px;
+background:rgba(0,0,0,0.65);
+min-height:100vh;
+padding:30px 10px;
 }
 
-.form-box{
-    background:white;
-    max-width:700px;
-    margin:auto;
-    border-radius:20px;
-    padding:30px;
-    box-shadow:0 0 25px rgba(0,0,0,0.4);
+.glass{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+border-radius:20px;
+padding:25px;
+color:white;
+box-shadow:0 8px 32px rgba(0,0,0,.3);
 }
 
 .logo{
-    width:120px;
-    height:120px;
-    border-radius:50%;
-    object-fit:cover;
-    display:block;
-    margin:auto;
-    border:4px solid #198754;
+width:150px;
+display:block;
+margin:auto;
+border-radius:50%;
+border:4px solid white;
 }
 
-.heading{
-    text-align:center;
-    color:#198754;
-    font-weight:bold;
-    margin-top:15px;
+.counter{
+font-size:28px;
+font-weight:bold;
+color:#ffc107;
+}
+
+table{
+background:white;
 }
 
 .preview{
-    width:120px;
-    height:120px;
-    object-fit:cover;
-    border-radius:50%;
-    display:none;
-    margin:auto;
-    border:3px solid #198754;
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+display:none;
+margin:auto;
 }
+
+.whatsapp-btn{
+position:fixed;
+right:20px;
+bottom:20px;
+z-index:999;
+}
+
 </style>
 </head>
 
@@ -66,38 +74,54 @@ body{
 
 <div class="overlay">
 
-<div class="form-box">
+<div class="container">
 
-<img src="https://cdn-icons-png.flaticon.com/512/857/857455.png"
-class="logo">
+<div class="glass">
 
-<h2 class="heading">🏏 Cricket Player Registration</h2>
+<img src="https://i.imgur.com/l9xQx6u.png" class="logo">
 
-<p class="text-center text-muted">
-Register for Upcoming Cricket Tournament
-</p>
+<h1 class="text-center mt-3">
+🏏 PASARNI PREMIER LEAGUE
+</h1>
+
+<h3 class="text-center">
+Season 7 Registration
+</h3>
+
+<div class="text-center mt-3">
+Registered Players
+<div class="counter" id="counter">0</div>
+</div>
+
+<hr>
 
 <form id="playerForm">
 
-<div class="mb-3">
-<label class="form-label">Player Name</label>
-<input type="text" class="form-control" required>
+<div class="row">
+
+<div class="col-md-6 mb-3">
+<label>Name</label>
+<input type="text" id="name" class="form-control" required>
 </div>
 
-<div class="mb-3">
-<label class="form-label">Mobile Number</label>
-<input type="tel" class="form-control" required>
+<div class="col-md-6 mb-3">
+<label>Mobile</label>
+<input type="text" id="mobile" class="form-control" required>
 </div>
 
-<div class="mb-3">
-<label class="form-label">WhatsApp Number</label>
-<input type="tel" class="form-control">
+<div class="col-md-6 mb-3">
+<label>WhatsApp</label>
+<input type="text" id="whatsapp" class="form-control">
 </div>
 
-<div class="mb-3">
-<label class="form-label">Category</label>
-<select class="form-select" required>
-<option value="">Select Category</option>
+<div class="col-md-6 mb-3">
+<label>Age</label>
+<input type="number" id="age" class="form-control">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Category</label>
+<select id="category" class="form-select">
 <option>Batsman</option>
 <option>Bowler</option>
 <option>All Rounder</option>
@@ -105,14 +129,9 @@ Register for Upcoming Cricket Tournament
 </select>
 </div>
 
-<div class="mb-3">
-<label class="form-label">Age</label>
-<input type="number" class="form-control" required>
-</div>
-
-<div class="mb-3">
-<label class="form-label">Jersey Size</label>
-<select class="form-select">
+<div class="col-md-6 mb-3">
+<label>Jersey Size</label>
+<select id="jersey" class="form-select">
 <option>S</option>
 <option>M</option>
 <option>L</option>
@@ -121,33 +140,98 @@ Register for Upcoming Cricket Tournament
 </select>
 </div>
 
-<div class="mb-3">
-<label class="form-label">Player Photo</label>
-<input type="file"
-class="form-control"
-id="photo"
-accept="image/*">
+<div class="col-md-12 mb-3">
+<label>Player Photo</label>
+<input type="file" id="photo" class="form-control">
+</div>
+
 </div>
 
 <img id="preview" class="preview">
 
-<button class="btn btn-success w-100 mt-3">
-🏏 Register Player
+<button class="btn btn-warning w-100 mt-3">
+Register Player
 </button>
-
-<div id="successMessage"
-class="alert alert-success text-center mt-3 d-none">
-✅ Registration Successful!
-</div>
 
 </form>
 
+<div class="alert alert-success mt-3 d-none" id="success">
+✅ Registration Successful
 </div>
+
 </div>
+
+<div class="mt-5 glass">
+
+<h3>Search Player</h3>
+
+<input type="text" id="search" class="form-control mb-3" placeholder="Search Name">
+
+<div class="d-flex gap-2 mb-3">
+<button class="btn btn-success" onclick="exportCSV()">
+Export CSV
+</button>
+
+<button class="btn btn-danger" onclick="window.print()">
+PDF Download
+</button>
+</div>
+
+<table class="table table-bordered" id="playerTable">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Mobile</th>
+<th>Category</th>
+</tr>
+</thead>
+
+<tbody></tbody>
+
+</table>
+
+</div>
+
+<div class="glass mt-5 text-center">
+<h2>🏆 Auction Registration</h2>
+<p>Season 7 Auction Coming Soon</p>
+</div>
+
+<div class="glass mt-4 text-center">
+<h2>👕 Team Registration</h2>
+<p>Register Your Team</p>
+</div>
+
+<div class="glass mt-4 text-center">
+<h2>🤝 Sponsors</h2>
+<p>Contact PPL Committee</p>
+</div>
+
+<div class="glass mt-4 text-center">
+<h2>📸 Gallery</h2>
+<p>Upload Match Photos Here</p>
+</div>
+
+</div>
+
+<a class="btn btn-success whatsapp-btn"
+href="https://wa.me/"
+target="_blank">
+WhatsApp
+</a>
 
 <script>
 
-document.getElementById('photo').addEventListener('change',function(e){
+let players =
+JSON.parse(localStorage.getItem('players'))
+|| [];
+
+updateTable();
+
+document.getElementById('photo')
+.addEventListener('change',function(e){
 
 const file=e.target.files[0];
 
@@ -157,11 +241,11 @@ const reader=new FileReader();
 
 reader.onload=function(event){
 
-const preview=document.getElementById('preview');
+const preview=
+document.getElementById('preview');
 
 preview.src=event.target.result;
-
-preview.style.display="block";
+preview.style.display='block';
 
 };
 
@@ -171,39 +255,88 @@ reader.readAsDataURL(file);
 
 });
 
-document.getElementById('playerForm').addEventListener('submit',function(e){
+document.getElementById('playerForm')
+.addEventListener('submit',function(e){
 
 e.preventDefault();
 
-document.getElementById('successMessage')
-.classList.remove('d-none');
+let player={
+
+id:'PPL'+(players.length+1),
+
+name:name.value,
+
+mobile:mobile.value,
+
+category:category.value
+
+};
+
+players.push(player);
+
+localStorage.setItem(
+'players',
+JSON.stringify(players)
+);
+
+updateTable();
+
+success.classList.remove('d-none');
+
+setTimeout(()=>{
+success.classList.add('d-none');
+},3000);
 
 this.reset();
 
-document.getElementById('preview').style.display='none';
+});
 
-setTimeout(()=>{
+function updateTable(){
 
-document.getElementById('successMessage')
-.classList.add('d-none');
+let tbody=
+document.querySelector('#playerTable tbody');
 
-},3000);
+tbody.innerHTML='';
+
+players.forEach(p=>{
+
+tbody.innerHTML+=`
+<tr>
+<td>${p.id}</td>
+<td>${p.name}</td>
+<td>${p.mobile}</td>
+<td>${p.category}</td>
+</tr>
+`;
 
 });
 
-</script>
+counter.innerText=players.length;
 
-</body>
-</html>
-fetch("YOUR_WEB_APP_URL", {
-  method: "POST",
-  body: JSON.stringify({
-    playerName: playerName,
-    mobile: mobile,
-    whatsapp: whatsapp,
-    category: category,
-    age: age,
-    jersey: jersey
-  })
-})
-.then(res => alert("Registration Successful"))
+}
+
+search.addEventListener('keyup',function(){
+
+let value=this.value.toLowerCase();
+
+document.querySelectorAll(
+'#playerTable tbody tr'
+).forEach(row=>{
+
+row.style.display=
+row.innerText.toLowerCase()
+.includes(value)
+?'':'none';
+
+});
+
+});
+
+function exportCSV(){
+
+let csv='ID,Name,Mobile,Category\n';
+
+players.forEach(p=>{
+
+csv +=
+`${
